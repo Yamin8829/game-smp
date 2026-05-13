@@ -1,0 +1,77 @@
+[
+  {
+    "img": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Mercury_in_true_color.jpg",
+    "answer": "MERKURIUS",
+    "options": ["MERKURIUS", "VENUS", "MARS", "BUMI"]
+  },
+  {
+    "img": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Venus-real_color.jpg",
+    "answer": "VENUS",
+    "options": ["VENUS", "MARS", "BUMI", "JUPITER"]
+  },
+  {
+    "img": "https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg",
+    "answer": "BUMI",
+    "options": ["BUMI", "MARS", "VENUS", "SATURNUS"]
+  },
+  {
+    "img": "https://upload.wikimedia.org/wikipedia/commons/0/02/OSIRIS_Mars_true_color.jpg",
+    "answer": "MARS",
+    "options": ["MARS", "BUMI", "VENUS", "JUPITER"]
+  },
+  {
+    "img": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Jupiter.jpg",
+    "answer": "JUPITER",
+    "options": ["JUPITER", "SATURNUS", "NEPTUNUS", "URANUS"]
+  },
+  {
+    "img": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Saturn_during_Equinox.jpg",
+    "answer": "SATURNUS",
+    "options": ["SATURNUS", "JUPITER", "URANUS", "NEPTUNUS"]
+  },
+  {
+    "img": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Uranus2.jpg",
+    "answer": "URANUS",
+    "options": ["URANUS", "NEPTUNUS", "SATURNUS", "JUPITER"]
+  },
+  {
+    "img": "https://upload.wikimedia.org/wikipedia/commons/5/56/Neptune_Full.jpg",
+    "answer": "NEPTUNUS",
+    "options": ["NEPTUNUS", "URANUS", "SATURNUS", "JUPITER"]
+  },
+  {
+    "img": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Pluto_in_True_Color_-_High-Res.jpg",
+    "answer": "PLUTO",
+    "options": ["PLUTO", "ERIS", "CERES", "MERKURIUS"]
+  },
+  {
+    "img": "https://thumbs.dreamstime.com/b/flying-comet-long-tail-due-to-solar-radiation-solar-wind-use-projects-science-astronomy-universe-56032757.jpg?w=768",
+    "answer": "KOMET",
+    "options": ["KOMET", "ASTEROID", "METEOR", "BULAN"]
+  },
+  {
+    "img": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Full_Moon_Luc_Viatour.jpg",
+    "answer": "BULAN",
+    "options": ["BULAN", "MERKURIUS", "TITAN", "EUROPA"]
+  },
+  {
+    "img": "https://upload.wikimedia.org/wikipedia/commons/b/b4/The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg",
+    "answer": "MATAHARI",
+    "options": ["MATAHARI", "BINTANG SIRIUS", "BETELGEUSE", "PLANET MARS"]
+  },
+  {
+    "img": "https://framerusercontent.com/images/mioWqf4OgS2AkKT12R6DPMVHyQ.webp?width=1600&height=900",
+    "answer": "ASTEROID",
+    "options": ["ASTEROID", "KOMET", "PLANET KERDIL", "METEORIT"]
+  },
+  {
+    "img": "https://cdn.mos.cms.futurecdn.net/57jQMDN5MZLYfV8ps8HuZQ-650-80.jpg.webp",
+    "answer": "AURORA",
+    "options": ["AURORA", "NEBULA", "PELANGI", "GALAKSI"]
+  },
+  {
+    "img": "https://apod.nasa.gov/apod/image/2404/CoronaExmouth_Hart_1920.jpg",
+    "answer": "GERHANA MATAHARI",
+    "options": ["GERHANA MATAHARI", "GERHANA BULAN", "SUPERMOON", "AURORA"]
+  }
+]

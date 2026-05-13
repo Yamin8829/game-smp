@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Kuis Akhir Tahun</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <video autoplay muted loop id="bgVideo">
+      <source
+        src="https://www.spacex.com/assets/videos/human-spaceflight/moon/HLS01_FlyBy_mobile_v1_1.mp4"
+        type="video/mp4"
+      />
+    </video>
+    <audio
+      id="clickSound"
+      src="https://cdn.pixabay.com/audio/2026/02/03/audio_49574ea0ac.mp3"
+    ></audio>
+    <audio
+      id="correctSound"
+      src="https://cdn.pixabay.com/audio/2026/01/24/audio_d050f34e8a.mp3"
+    ></audio>
+    <audio
+      id="wrongSound"
+      src="https://cdn.pixabay.com/audio/2022/11/20/audio_4d2cc8231f.mp3"
+    ></audio>
+    <audio
+      id="tickSound"
+      src="https://cdn.pixabay.com/audio/2025/06/10/audio_63b6707ae6.mp3"
+    ></audio>
+    <audio id="bgm" loop>
+      <source
+        src="https://data.freetouse.com/music/tracks/d5aca868-0444-4ba1-86fc-7d91cd7676b6/file/mp3"
+        type="audio/mpeg"
+      />
+    </audio>
+    <div id="home">
+      <h1>🌌 Kuis Akhir Tahun</h1>
+
+      <input type="text" id="username" placeholder="Masukkan Nama" />
+
+      <button onclick="startGame()">Mulai</button>
+      <button onclick="toggleMusic()">🔊 Musik</button>
+
+      <h2>🏆 Leaderboard</h2>
+      <ul id="leaderboard"></ul>
+
+      <button onclick="resetLeaderboard()">Reset Leaderboard</button>
+    </div>
+
+    <div id="quiz" class="hidden">
+      <div id="timer">10</div>
+      <h2 id="question"></h2>
+      <div class="" id="answers"></div>
+    </div>
+
+    <div id="result" class="hidden">
+      <h1>Skor Akhir</h1>
+      <p id="score"></p>
+      <button onclick="goHome()">Kembali</button>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

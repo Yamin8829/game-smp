@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Word Search - Multiplayer</title>
+
+    <link rel="stylesheet" href="words.css" />
+    <link rel="stylesheet" href="leaderboard.css" />
+  </head>
+
+  <body>
+    <!-- <div class="stars"></div> -->
+    <!-- <div class="flash"></div> -->
+    <!-- <div id="mouseGlow"></div> -->
+    <canvas id="bg-canvas"></canvas>
+    <div class="overlay"></div>
+    <div class="container">
+      <!-- ================= HEADER ================= -->
+      <div class="header">
+        <h1>🔍 Word Search</h1>
+        <p>Komputer • Sains • Multiplayer</p>
+      </div>
+
+      <!-- ================= PLAYER ================= -->
+      <div class="player-box">
+        <input type="text" id="playerName" placeholder="Nama pemain" />
+
+        <button id="btnStart" disabled>🚀 Mulai</button>
+
+        <input type="text" id="playerClass" placeholder="Masukkan Kelas" />
+      </div>
+
+      <!-- ================= MODE ================= -->
+      <div class="mode-box">
+        <button id="btnRelax">😎 Mode Santai</button>
+
+        <button id="btnTimer">⏰ Mode Timer</button>
+        <a href="/" class="menu-link" rel="noopener noreferrer"> Quizz </a>
+        <a
+          href="/tebak-gambar.html"
+          class="menu-link"
+          rel="noopener noreferrer"
+        >
+          Tebak Gambar
+        </a>
+      </div>
+
+      <!-- ================= CONTROLS ================= -->
+      <div class="controls">
+        <button id="btnStart">▶️ Mulai Game</button>
+
+        <button id="btnRandom">🎲 Acak Kata</button>
+
+        <button onclick="finishGame()">🏁 Selesai</button>
+      </div>
+
+      <!-- ================= GAME AREA ================= -->
+      <div class="game-layout">
+        <!-- LEFT PANEL -->
+        <div class="side-panel">
+          <div class="info-card">
+            <span>Mode</span>
+            <strong id="modeText"> 😎 Mode Santai </strong>
+          </div>
+
+          <div class="info-card">
+            <span>Progress</span>
+            <strong id="progress"> 0/0 </strong>
+          </div>
+
+          <div class="info-card timer-card">
+            <span>Timer</span>
+            <strong id="timer"> ∞ </strong>
+          </div>
+        </div>
+
+        <!-- GRID -->
+        <div id="grid"></div>
+
+        <!-- WORD LIST -->
+        <div class="word-list">
+          <h3>📚 Cari Kata</h3>
+
+          <div id="wordList"></div>
+        </div>
+      </div>
+      <!-- ================= LEADERBOARD ================= -->
+      <div class="leaderboard-box">
+        <h2>🏆 Leaderboard</h2>
+
+        <ul id="leaderboard"></ul>
+      </div>
+      <!-- ================= FOOTER ================= -->
+      <div class="footer">
+        <p>Temukan semua kata secepat mungkin 🚀</p>
+      </div>
+    </div>
+
+    <script src="words.js"></script>
+    <script src="animasi.js"></script>
+  </body>
+</html>

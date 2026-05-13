@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tebak Gambar (Leaderboard + Bonus)</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+      body {
+        font-family: "Poppins", sans-serif;
+        min-height: 100dvh;
+        background: linear-gradient(135deg, #1a1a2e, #16213e);
+        color: #e0e0ff;
+        text-align: center;
+        overflow-x: hidden;
+        line-height: 1.5;
+      }
+      body {
+        overflow-x: hidden;
+      }
+
+      /* aurora layer */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: -20%;
+        z-index: -1;
+        pointer-events: none;
+
+        background:
+          radial-gradient(
+            circle at 20% 30%,
+            rgba(0, 255, 255, 0.22),
+            transparent 25%
+          ),
+          radial-gradient(
+            circle at 80% 20%,
+            rgba(255, 0, 180, 0.18),
+            transparent 30%
+          ),
+          radial-gradient(
+            circle at 50% 80%,
+            rgba(0, 255, 150, 0.16),
+            transparent 28%
+          ),
+          radial-gradient(
+            circle at 70% 60%,
+            rgba(255, 255, 255, 0.08),
+            transparent 20%
+          );
+
+        filter: blur(60px);
+        animation: auroraMove 18s ease-in-out infinite alternate;
+      }
+      /* overlay gelap */
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: -1;
+        pointer-events: none;
+      }
+
+      .container {
+        max-width: 700px;
+        margin: auto;
+      }
+
+      img {
+        width: 100%;
+        max-height: 300px;
+        object-fit: contain;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        animation: fadeIn 0.5s;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: scale(0.9);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      #topbar {
+        display: flex;
+        justify-content: space-between;
+        margin: 10px;
+        font-size: 16px;
+      }
+
+      #timer {
+        font-weight: bold;
+        color: #fbbf24;
+      }
+
+      .options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 15px;
+      }
+
+      button.option {
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        background: #1f2937;
+        color: white;
+        font-weight: bold;
+      }
+
+      button.option:hover {
+        background: #374151;
+      }
+
+      .correct {
+        background: lime !important;
+        color: black;
+        animation: glow 0.5s;
+      }
+      .wrong {
+        background: #ef4444 !important;
+      }
+
+      @keyframes glow {
+        0% {
+          box-shadow: 0 0 5px #fff;
+        }
+        50% {
+          box-shadow: 0 0 20px lime;
+        }
+        100% {
+          box-shadow: 0 0 5px #fff;
+        }
+      }
+
+      /* ================= MENU GAME ================= */
+
+      .game-menu {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 18px;
+        margin: 25px 0 35px;
+      }
+
+      .game-card {
+        text-decoration: none;
+        color: white;
+
+        background: rgba(255, 255, 255, 0.08);
+
+        border: 1px solid rgba(255, 255, 255, 0.08);
+
+        padding: 24px 18px;
+
+        border-radius: 18px;
+
+        transition: 0.25s ease;
+
+        backdrop-filter: blur(10px);
+
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .game-card:hover {
+        transform: translateY(-8px) scale(1.04);
+
+        background: rgba(255, 255, 255, 0.12);
+
+        box-shadow:
+          0 0 25px cyan,
+          0 0 45px rgba(0, 255, 255, 0.25);
+      }
+
+      .game-card.active {
+        border: 2px solid cyan;
+
+        box-shadow: 0 0 20px cyan;
+      }
+
+      .game-card .icon {
+        font-size: 48px;
+        margin-bottom: 12px;
+      }
+
+      .game-card h2 {
+        margin-bottom: 8px;
+        font-size: 22px;
+      }
+
+      .game-card p {
+        opacity: 0.7;
+        font-size: 14px;
+      }
+
+      /* ================= GAME AREA ================= */
+
+      .game-area {
+        margin-top: 25px;
+      }
+
+      /* ================= IMAGE ================= */
+
+      #image {
+        width: 100%;
+        max-width: 500px;
+
+        border-radius: 20px;
+
+        margin: 20px auto;
+
+        display: block;
+
+        box-shadow: 0 0 30px rgba(0, 255, 255, 0.25);
+      }
+      #mouseGlow {
+        position: fixed;
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 0;
+
+        background: radial-gradient(
+          circle,
+          rgba(0, 255, 255, 0.28),
+          transparent 70%
+        );
+
+        transform: translate(-50%, -50%);
+        mix-blend-mode: screen;
+        filter: blur(25px);
+      }
+
+      #bg-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+
+        background: radial-gradient(
+          circle at center,
+          #0b1026 0%,
+          #050816 45%,
+          #000000 100%
+        );
+
+        z-index: -10;
+      }
+      .player-form {
+        display: flex;
+
+        justify-content: center;
+        align-items: center;
+
+        gap: 12px;
+
+        flex-wrap: wrap;
+
+        margin: 20px 0 30px;
+      }
+
+      .player-form input {
+        padding: 14px 18px;
+
+        border: none;
+
+        border-radius: 14px;
+
+        background: rgba(255, 255, 255, 0.08);
+
+        color: white;
+
+        font-size: 15px;
+
+        outline: none;
+
+        min-width: 220px;
+
+        backdrop-filter: blur(10px);
+      }
+
+      .player-form input::placeholder {
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      #btnStart {
+        padding: 14px 24px;
+
+        border: none;
+
+        border-radius: 14px;
+
+        background: linear-gradient(135deg, #06b6d4, #3b82f6);
+
+        color: white;
+
+        font-weight: 700;
+
+        cursor: pointer;
+
+        transition: 0.25s ease;
+      }
+
+      #btnStart:hover {
+        transform: translateY(-3px);
+
+        box-shadow: 0 0 20px cyan;
+      }
+
+      #btnStart:disabled {
+        opacity: 0.5;
+
+        cursor: not-allowed;
+      }
+      button {
+        padding: 14px 28px;
+        font-size: 17px;
+        font-weight: bold;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        margin: 8px 6px;
+        min-width: 160px;
+      }
+    </style>
+    <link rel="stylesheet" href="leaderboard.css" />
+  </head>
+  <body>
+    <audio id="bgm" loop>
+      <source
+        src="https://data.freetouse.com/music/tracks/d5aca868-0444-4ba1-86fc-7d91cd7676b6/file/mp3"
+        type="audio/mpeg"
+      />
+    </audio>
+    <canvas id="bg-canvas"></canvas>
+    <div class="stars"></div>
+    <!-- <div class="flash"></div> -->
+    <div id="mouseGlow"></div>
+    <div class="overlay"></div>
+    <div class="container">
+      <!-- ================= HEADER ================= -->
+      <h1>🌌 Game Center Edukasi</h1>
+
+      <!-- ================= MENU GAME ================= -->
+      <div class="game-menu">
+        <a href="tebak-gambar.html" class="game-card active">
+          <div class="icon">🖼️</div>
+          <h2>Tebak Gambar</h2>
+          <p>Main tebak gambar seru</p>
+        </a>
+
+        <a href="/" class="game-card">
+          <div class="icon">❓</div>
+          <h2>Quiz</h2>
+          <p>Jawab pertanyaan cepat</p>
+        </a>
+
+        <a href="word-search.html" class="game-card">
+          <div class="icon">🔎</div>
+          <h2>Word Search</h2>
+          <p>Cari kata tersembunyi</p>
+        </a>
+      </div>
+
+      <!-- ================= TOPBAR ================= -->
+      <!-- ================= PLAYER FORM ================= -->
+      <div class="player-form">
+        <input type="text" id="playerName" placeholder="Nama pemain" />
+
+        <input type="text" id="playerClass" placeholder="Kelas" />
+
+        <button id="btnStart">🚀 Mulai Game</button>
+        <button onclick="toggleMusic()">🔊 Musik</button>
+      </div>
+      <div id="topbar">
+        <div id="score">⭐ Score: 0</div>
+
+        <div id="question">📘 Soal 1/15</div>
+
+        <div id="timer">⏱️ 0 detik</div>
+      </div>
+
+      <!-- ================= GAME ================= -->
+      <div class="game-area">
+        <img id="image" src="" />
+
+        <div class="options" id="options"></div>
+      </div>
+
+      <!-- ================= LEADERBOARD ================= -->
+      <div class="leaderboard-box">
+        <h2>🏆 Leaderboard</h2>
+
+        <ul id="leaderboard"></ul>
+      </div>
+    </div>
+
+    <audio
+      id="sound-correct"
+      src="https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg"
+    ></audio>
+    <audio
+      id="sound-wrong"
+      src="https://actions.google.com/sounds/v1/cartoon/boing.ogg"
+    ></audio>
+
+    <script>
+      let data = [];
+
+      let index = 0;
+      let correctCount = 0;
+      let score = 0;
+
+      let locked = false;
+
+      let totalTime = 0;
+
+      let timer;
+
+      let questionStart = 0;
+
+      let playerName = "";
+
+      let playerClass = "";
+
+      // ========================
+      // WEBSOCKET
+      // ========================
+      const ws = new WebSocket(`ws://${window.location.hostname}:8080`);
+
+      // ========================
+      // LOAD DATA
+      // ========================
+      fetch("images.json")
+        .then((res) => res.json())
+
+        .then((json) => {
+          data = shuffle(json);
+
+          showLeaderboard();
+        });
+
+      function toggleMusic() {
+        const bgm = document.getElementById("bgm");
+        if (!bgm) return;
+
+        bgm.volume = 0.3;
+
+        if (bgm.paused) bgm.play().catch(() => {});
+        else bgm.pause();
+      }
+      // ========================
+      // START GAME
+      // ========================
+      function startGame() {
+        index = 0;
+
+        score = 0;
+
+        document.getElementById("score").innerText = "⭐ Score: 0";
+        const bgm = document.getElementById("bgm");
+        if (bgm) {
+          bgm.volume = 0.3;
+          bgm.play().catch(() => {});
+        }
+
+        showQuestion();
+      }
+
+      // ========================
+      // TIMER
+      // ========================
+      function startStopwatch() {
+        clearInterval(timer);
+
+        timer = setInterval(() => {
+          totalTime++;
+
+          document.getElementById("timer").innerText = `⏱️ ${totalTime} detik`;
+        }, 1000);
+      }
+
+      // ========================
+      // SHOW QUESTION
+      // ========================
+      function showQuestion() {
+        // ====================
+        // FINISH GAME
+        // ====================
+        if (index >= data.length) {
+          clearInterval(timer);
+
+          saveLeaderboard();
+
+          setTimeout(() => {
+            showLeaderboard();
+          }, 500);
+
+          alert(
+            `🏆 Selesai!
+
+      Nama: ${playerName}
+
+      Score: ${score}
+
+      Waktu: ${totalTime} detik`,
+          );
+
+          return;
+        }
+
+        locked = false;
+
+        questionStart = Date.now();
+
+        const q = data[index];
+
+        document.getElementById("image").src = q.img;
+
+        document.getElementById("question").innerText =
+          `📘 Soal ${index + 1}/${data.length}`;
+
+        const optionsDiv = document.getElementById("options");
+
+        optionsDiv.innerHTML = "";
+
+        const opts = shuffle(q.options);
+
+        opts.forEach((opt) => {
+          const btn = document.createElement("button");
+
+          btn.className = "option";
+
+          btn.innerText = opt;
+
+          // reset style
+          btn.style.opacity = "1";
+
+          btn.style.transform = "none";
+
+          btn.style.display = "block";
+
+          btn.onclick = () => selectAnswer(btn, opt, q.answer);
+
+          optionsDiv.appendChild(btn);
+        });
+      }
+
+      // ========================
+      // SELECT ANSWER
+      // ========================
+      function selectAnswer(btn, selected, correct) {
+        if (locked) return;
+
+        locked = true;
+
+        // ====================
+        // DISABLE SEMUA TOMBOL
+        // ====================
+        document
+          .querySelectorAll(".option")
+
+          .forEach((b) => {
+            b.style.pointerEvents = "none";
+
+            b.disabled = true;
+
+            // selain yg dipilih
+            if (b !== btn) {
+              b.style.transition = "0.4s ease";
+
+              b.style.opacity = "0";
+
+              b.style.transform = "translateX(60px) scale(0.8)";
+
+              setTimeout(() => {
+                b.style.display = "none";
+              }, 400);
+            }
+          });
+
+        // tombol yg dipilih
+        btn.style.transform = "scale(0.95)";
+
+        // ====================
+        // BONUS SPEED
+        // ====================
+        let reactionTime = (Date.now() - questionStart) / 1000;
+
+        if (selected === correct) {
+          let bonus = 0;
+
+          if (reactionTime <= 3) {
+            bonus = 5;
+          } else if (reactionTime <= 5) {
+            bonus = 3;
+          }
+
+          score += 10 + bonus;
+          correctCount++;
+
+          // btn.classList.add("correct");
+
+          // sound
+          // document
+          //   .getElementById("sound-correct")
+          //   .play();
+        } else {
+          // btn.classList.add("wrong");
+
+          // document
+          //   .getElementById("sound-wrong")
+          //   .play();
+
+          // tampilkan jawaban benar
+          document
+            .querySelectorAll(".option")
+
+            .forEach((b) => {
+              if (b.innerText === correct) {
+                b.classList.add("correct");
+              }
+            });
+        }
+
+        document.getElementById("score").innerText = `⭐ Score: ${score}`;
+
+        // lanjut soal
+        setTimeout(() => {
+          index++;
+
+          showQuestion();
+        }, 800);
+      }
+
+      // ========================
+      // SAVE LEADERBOARD
+      // ========================
+      function saveLeaderboard() {
+        if (ws.readyState === WebSocket.OPEN) {
+          ws.send(
+            JSON.stringify({
+              type: "finish",
+
+              game: "tebakgambar",
+
+              name: playerName,
+
+              class: playerClass,
+
+              score: score,
+
+              correct: correctCount,
+
+              timeUsed: totalTime,
+
+              totalQuestion: data.length,
+            }),
+          );
+
+          console.log("🏆 leaderboard saved");
+        }
+      }
+
+      // ========================
+      // SHOW LEADERBOARD
+      // ========================
+      async function showLeaderboard(game = "tebakgambar") {
+        try {
+          const res = await fetch(`/leaderboard_${game}.json`);
+
+          const data = await res.json();
+
+          const list = document.getElementById("leaderboard");
+
+          list.innerHTML = "";
+
+          data
+            .slice(0, 100)
+
+            .forEach((d, i) => {
+              const li = document.createElement("li");
+
+              // ranking style
+              if (i === 0) li.classList.add("rank-1");
+
+              if (i === 1) li.classList.add("rank-2");
+
+              if (i === 2) li.classList.add("rank-3");
+
+              // medal
+              let medal = "";
+
+              if (i === 0) medal = "👑";
+              else if (i === 1) medal = "🥈";
+              else if (i === 2) medal = "🥉";
+
+              li.innerHTML = `
+                <span class="text">
+
+                  ${medal}
+                  #${i + 1}
+
+                  ${d.name}
+
+                  -
+
+                  ${d.score}
+
+                </span>
+
+                ${i === 0 ? '<div class="shine"></div>' : ""}
+              `;
+
+              list.appendChild(li);
+            });
+        } catch (err) {
+          console.log("❌ Leaderboard error:", err);
+        }
+      }
+
+      // ========================
+      // SHUFFLE
+      // ========================
+      function shuffle(arr) {
+        return arr.sort(() => Math.random() - 0.5);
+      }
+
+      // ========================
+      // FORM PLAYER
+      // ========================
+      const startBtn = document.getElementById("btnStart");
+
+      const nameInput = document.getElementById("playerName");
+
+      // disable awal
+      startBtn.disabled = true;
+
+      // aktif jika nama diisi
+      nameInput.addEventListener("input", () => {
+        startBtn.disabled = !nameInput.value.trim();
+      });
+
+      // ========================
+      // START BUTTON
+      // ========================
+      startBtn.addEventListener("click", () => {
+        playerName = nameInput.value.trim();
+
+        playerClass = document.getElementById("playerClass").value.trim();
+
+        // validasi
+        if (!playerName) {
+          alert("⚠️ Nama wajib diisi!");
+
+          return;
+        }
+
+        // disable tombol
+        startBtn.disabled = true;
+
+        totalTime = 0;
+
+        // acak soal
+        data = shuffle(data);
+
+        startGame();
+
+        startStopwatch();
+
+        // sembunyikan form
+        document.querySelector(".player-form").style.display = "none";
+      });
+    </script>
+    <script src="animasi.js"></script>
+  </body>
+</html>

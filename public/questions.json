@@ -1,0 +1,242 @@
+[
+  {
+    "question": "Planet terbesar di tata surya adalah?",
+    "answers": ["Bumi", "Mars", "Jupiter", "Venus"],
+    "correct": 2
+  },
+  {
+    "question": "Planet terdekat dari Matahari?",
+    "answers": ["Venus", "Merkurius", "Bumi", "Mars"],
+    "correct": 1
+  },
+  {
+    "question": "Planet yang memiliki cincin?",
+    "answers": ["Mars", "Saturnus", "Bumi", "Venus"],
+    "correct": 1
+  },
+  {
+    "question": "Planet biru disebut?",
+    "answers": ["Mars", "Venus", "Bumi", "Jupiter"],
+    "correct": 2
+  },
+  {
+    "question": "Planet merah adalah?",
+    "answers": ["Mars", "Venus", "Saturnus", "Neptunus"],
+    "correct": 0
+  },
+  {
+    "question": "Planet paling panas?",
+    "answers": ["Merkurius", "Venus", "Mars", "Bumi"],
+    "correct": 1
+  },
+  {
+    "question": "Planet terbesar kedua?",
+    "answers": ["Saturnus", "Uranus", "Neptunus", "Mars"],
+    "correct": 0
+  },
+  {
+    "question": "Planet dengan rotasi tercepat?",
+    "answers": ["Bumi", "Jupiter", "Mars", "Venus"],
+    "correct": 1
+  },
+  {
+    "question": "Planet paling jauh?",
+    "answers": ["Neptunus", "Uranus", "Saturnus", "Mars"],
+    "correct": 0
+  },
+  {
+    "question": "Bintang di pusat tata surya?",
+    "answers": ["Bulan", "Mars", "Matahari", "Jupiter"],
+    "correct": 2
+  },
+  {
+    "question": "Traktor dan kerbau memiliki ciri kehidupan apa?",
+    "answers": [
+      "Traktor dan kerbau sama-sama dapat bernapas dan menanggapi rangsang",
+      "Traktor peka terhadap rangsang, sedangkan kerbau tidak",
+      "Traktor dan kerbau sama-sama dapat bergerak, mengeluarkan zat sisa, dan memerlukan energi",
+      "Traktor bereproduksi dan beradaptasi, kerbau tidak"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "Ciri kehidupan saat Toni bangun dan mandi?",
+    "answers": [
+      "Beradaptasi dan bereproduksi",
+      "Bernapas dan bergerak",
+      "Beradaptasi dan berkembang biak",
+      "Bergerak dan mengeluarkan zat sisa"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Pasangan ciri kehidupan dan contoh yang tepat?",
+    "answers": [
+      "Mengeluarkan zat sisa - warna tubuh menyerupai batang pohon",
+      "Beradaptasi - menjerit saat menginjak paku",
+      "Iritabilitas - daun menggulung kena sinar",
+      "Memerlukan makanan - fotosintesis pada jagung"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "Warna burung hantu menyerupai batang pohon menunjukkan?",
+    "answers": [
+      "Iritabilitas",
+      "Beradaptasi",
+      "Berkembang biak",
+      "Mengeluarkan zat sisa"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Ciri kehidupan tanaman kedelai pada percobaan?",
+    "answers": [
+      "Berkembang biak, tumbuh, peka rangsang",
+      "Tumbuh, bergerak, peka rangsang",
+      "Tumbuh, bergerak, mengeluarkan zat sisa",
+      "Beradaptasi, tumbuh, bergerak"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Hewan dengan ciri amfibi adalah?",
+    "answers": ["Lumba-lumba", "Buaya", "Katak", "Ular"],
+    "correct": 2
+  },
+  {
+    "question": "Tumbuhan dengan biji terbuka termasuk?",
+    "answers": ["Gymnospermae", "Angiospermae", "Pteridophyta", "Bryophyta"],
+    "correct": 0
+  },
+  {
+    "question": "Pengertian ekosistem yang tepat?",
+    "answers": [
+      "Komponen abiotik terdiri dari produsen, konsumen, pengurai",
+      "Seluruh komunitas di permukaan bumi",
+      "Sekumpulan makhluk hidup satu spesies",
+      "Hubungan timbal balik makhluk hidup dengan lingkungan"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "Komponen biotik dalam terarium?",
+    "answers": [
+      "Batu, kerikil, tanah",
+      "Batu, kerikil, kayu lapuk",
+      "Lumut, rumput, kutu kayu",
+      "Lumut, kayu lapuk, kutu kayu"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "Peristiwa dalam rantai makanan yang benar?",
+    "answers": [
+      "Predator naik, mangsa naik",
+      "Mangsa naik, predator naik",
+      "Mangsa turun, predator naik",
+      "Mangsa naik, predator turun"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Sumber oksigen dalam akuarium?",
+    "answers": [
+      "Hidrolisis air",
+      "Respirasi ikan",
+      "Fotosintesis tumbuhan air",
+      "Pelapukan batu"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "Jika populasi ayam meningkat dalam rantai makanan?",
+    "answers": [
+      "Cabai dan ular berkurang",
+      "Cabai dan ular bertambah",
+      "Cabai berkurang, ular bertambah",
+      "Cabai bertambah, ular berkurang"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Lapisan matahari yang tampak kemerahan saat gerhana total?",
+    "answers": ["Inti matahari", "Korona", "Fotosfer", "Kromosfer"],
+    "correct": 3
+  },
+  {
+    "question": "Planet inferior dengan ukuran kecil?",
+    "answers": [
+      "Merkurius, Venus, Bumi, Mars",
+      "Merkurius dan Venus",
+      "Jupiter, Saturnus, Uranus, Neptunus",
+      "Jupiter, Saturnus, Uranus"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Akibat rotasi bumi?",
+    "answers": [
+      "Pasang surut air laut",
+      "Matahari tampak terbit di timur",
+      "Gerhana matahari total",
+      "Siang malam sama lama sepanjang tahun"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Unsur terbesar penyusun matahari?",
+    "answers": [
+      "Neon dan helium",
+      "Oksigen dan neon",
+      "Oksigen dan karbon",
+      "Hidrogen dan helium"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "Mengapa bulan terlihat lebih besar dari bintang?",
+    "answers": [
+      "Lebih dekat ke bumi",
+      "Menghasilkan cahaya sendiri",
+      "Lebih besar dari bintang",
+      "Memantulkan cahaya matahari"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "Suhu di planet tanpa atmosfer?",
+    "answers": [
+      "Sangat kecil",
+      "Stabil",
+      "Ekstrem dan drastis",
+      "Tetap hangat"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "Makhluk bersel satu tanpa inti sel?",
+    "answers": ["Protista", "Fungi", "Archaebacteria", "Plantae"],
+    "correct": 2
+  },
+  {
+    "question": "Dampak hilangnya ular di ekosistem?",
+    "answers": [
+      "Tikus menurun",
+      "Tikus menyerang hero",
+      "Tikus meningkat",
+      "Elang meningkat drastis"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "Solusi pencemaran air deterjen?",
+    "answers": [
+      "Menyaring dengan sihir",
+      "Membangun instalasi pengolahan limbah",
+      "Memindahkan sumber air",
+      "Menyalahkan desa"
+    ],
+    "correct": 1
+  }
+]

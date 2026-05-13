@@ -1,0 +1,192 @@
+[
+  {
+    "question": "Planet yang dikenal sebagai raksasa gas adalah?",
+    "answers": ["Mars", "Jupiter", "Merkurius", "Venus"],
+    "correct": 1
+  },
+  {
+    "question": "Satelit alami Bumi adalah?",
+    "answers": ["Mars", "Matahari", "Bulan", "Venus"],
+    "correct": 2
+  },
+  {
+    "question": "Planet yang memiliki hari lebih panjang daripada tahunnya?",
+    "answers": ["Venus", "Mars", "Bumi", "Jupiter"],
+    "correct": 0
+  },
+  {
+    "question": "Gerakan Bumi mengelilingi Matahari disebut?",
+    "answers": ["Rotasi", "Revolusi", "Gravitasi", "Orbitasi"],
+    "correct": 1
+  },
+  {
+    "question": "Akibat revolusi Bumi adalah?",
+    "answers": [
+      "Terjadinya siang dan malam",
+      "Perbedaan musim",
+      "Pasang surut air laut",
+      "Gerhana bulan"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Benda langit yang memiliki ekor disebut?",
+    "answers": ["Meteor", "Asteroid", "Komet", "Satelit"],
+    "correct": 2
+  },
+  {
+    "question": "Lapisan atmosfer tempat terjadinya cuaca adalah?",
+    "answers": ["Stratosfer", "Mesosfer", "Troposfer", "Termosfer"],
+    "correct": 2
+  },
+  {
+    "question": "Planet yang dijuluki planet cincin adalah?",
+    "answers": ["Saturnus", "Mars", "Venus", "Merkurius"],
+    "correct": 0
+  },
+  {
+    "question": "Gerhana matahari terjadi ketika?",
+    "answers": [
+      "Bumi di antara Matahari dan Bulan",
+      "Bulan di antara Matahari dan Bumi",
+      "Matahari di antara Bumi dan Bulan",
+      "Planet di antara Matahari dan Bumi"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Bintang memancarkan cahaya karena?",
+    "answers": [
+      "Memantulkan cahaya planet",
+      "Menghasilkan energi sendiri",
+      "Terbuat dari es",
+      "Diterangi Bulan"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Makhluk hidup yang dapat membuat makanan sendiri disebut?",
+    "answers": ["Konsumen", "Pengurai", "Produsen", "Predator"],
+    "correct": 2
+  },
+  {
+    "question": "Kelompok hewan pemakan tumbuhan disebut?",
+    "answers": ["Karnivora", "Omnivora", "Herbivora", "Detritivora"],
+    "correct": 2
+  },
+  {
+    "question": "Jamur termasuk kingdom?",
+    "answers": ["Animalia", "Fungi", "Protista", "Monera"],
+    "correct": 1
+  },
+  {
+    "question": "Contoh hewan vertebrata adalah?",
+    "answers": ["Cacing", "Belalang", "Ikan", "Ubur-ubur"],
+    "correct": 2
+  },
+  {
+    "question": "Tumbuhan lumut berkembang biak dengan?",
+    "answers": ["Biji", "Umbi", "Spora", "Tunas"],
+    "correct": 2
+  },
+  {
+    "question": "Ilmu yang mempelajari pengelompokan makhluk hidup disebut?",
+    "answers": ["Ekologi", "Taksonomi", "Biologi", "Genetika"],
+    "correct": 1
+  },
+  {
+    "question": "Hewan yang hidup di dua alam disebut?",
+    "answers": ["Mamalia", "Amfibi", "Reptil", "Aves"],
+    "correct": 1
+  },
+  {
+    "question": "Contoh simbiosis mutualisme adalah?",
+    "answers": [
+      "Benalu dan mangga",
+      "Lebah dan bunga",
+      "Kucing dan tikus",
+      "Anggrek dan pohon"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Organisme pengurai berfungsi untuk?",
+    "answers": [
+      "Menghasilkan makanan",
+      "Memakan tumbuhan",
+      "Menguraikan sisa makhluk hidup",
+      "Menangkap mangsa"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "Pencemaran udara dapat disebabkan oleh?",
+    "answers": [
+      "Menanam pohon",
+      "Asap kendaraan",
+      "Fotosintesis",
+      "Daur ulang"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Hubungan makan dan dimakan disebut?",
+    "answers": ["Jaring makanan", "Ekosistem", "Rantai makanan", "Habitat"],
+    "correct": 2
+  },
+  {
+    "question": "Tempat hidup makhluk hidup disebut?",
+    "answers": ["Habitat", "Populasi", "Komunitas", "Ekologi"],
+    "correct": 0
+  },
+  {
+    "question": "Sekumpulan makhluk hidup sejenis disebut?",
+    "answers": ["Komunitas", "Ekosistem", "Populasi", "Habitat"],
+    "correct": 2
+  },
+  {
+    "question": "Contoh komponen abiotik adalah?",
+    "answers": ["Rumput", "Jamur", "Air", "Burung"],
+    "correct": 2
+  },
+  {
+    "question": "Hubungan antara ikan badut dan anemon laut termasuk?",
+    "answers": ["Parasitisme", "Mutualisme", "Komensalisme", "Predasi"],
+    "correct": 1
+  },
+  {
+    "question": "Lapisan ozon berfungsi untuk?",
+    "answers": [
+      "Menghasilkan hujan",
+      "Menahan sinar ultraviolet",
+      "Menghasilkan oksigen",
+      "Mengatur musim"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Hewan yang memakan segala disebut?",
+    "answers": ["Herbivora", "Karnivora", "Omnivora", "Insektivora"],
+    "correct": 2
+  },
+  {
+    "question": "Contoh pencemaran tanah adalah?",
+    "answers": [
+      "Membuang sampah plastik sembarangan",
+      "Menanam pohon",
+      "Mendaur ulang sampah",
+      "Membersihkan sungai"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "Planet yang memiliki warna kebiruan karena gas metana adalah?",
+    "answers": ["Mars", "Neptunus", "Merkurius", "Venus"],
+    "correct": 1
+  },
+  {
+    "question": "Alat untuk melihat benda langit disebut?",
+    "answers": ["Mikroskop", "Barometer", "Teleskop", "Termometer"],
+    "correct": 2
+  }
+]

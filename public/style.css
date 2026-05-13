@@ -1,0 +1,621 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Background Animasi */
+body {
+  font-family: "Poppins", sans-serif;
+  min-height: 100dvh;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  color: #e0e0ff;
+  text-align: center;
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+/* Video / Canvas Background */
+#bg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0.85;
+}
+
+/* Overlay gelap biar teks jelas */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: -1;
+}
+
+/* Container utama yang responsive */
+#home,
+#quiz,
+#result {
+  padding: 20px 15px;
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.hidden {
+  display: none;
+}
+
+h1 {
+  font-size: clamp(32px, 7vw, 48px);
+  margin-bottom: 20px;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+h2 {
+  font-size: clamp(24px, 5vw, 32px);
+  margin: 25px 0 15px;
+}
+
+#progress {
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+}
+
+#home {
+  margin-top: 100px;
+}
+
+input {
+  padding: 14px 16px;
+  width: 85%;
+  max-width: 320px;
+  font-size: 16px;
+  border-radius: 12px;
+  border: none;
+  margin: 10px 5px;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+}
+
+input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+button {
+  padding: 14px 28px;
+  font-size: 17px;
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin: 8px 6px;
+  min-width: 160px;
+}
+
+button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+#quiz {
+  padding: 20px;
+}
+
+#question {
+  font-size: clamp(22px, 5.5vw, 32px);
+  margin: 20px 10px 30px;
+  line-height: 1.35;
+  min-height: 80px;
+}
+
+#answers {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  max-width: 700px;
+  margin: 25px auto;
+  font-size: 15px;
+  padding: 0 8px;
+}
+
+.answer-btn {
+  padding: 28px 16px;
+  font-size: clamp(17px, 4.2vw, 22px);
+  font-weight: bold;
+  border-radius: 16px;
+  color: white;
+  min-height: 88px;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* warna khas kahoot */
+.answer-btn:nth-child(1),
+.answer-btn:nth-child(2),
+.answer-btn:nth-child(3),
+.answer-btn:nth-child(5),
+.answer-btn:nth-child(4) {
+  background: #1f2937;
+}
+
+.answer-btn:nth-child(1):hover {
+  background: #ff6b6b;
+  box-shadow: 0 0 20px #e74c3c;
+}
+
+.answer-btn:nth-child(2):hover {
+  background: #5dade2;
+  box-shadow: 0 0 20px #3498db;
+}
+.menu-link {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 12px 24px;
+
+  border-radius: 50px;
+
+  text-decoration: none;
+
+  font-weight: 600;
+
+  color: white;
+
+  background: linear-gradient(135deg, #ff9800, #ff5722);
+
+  transition: 0.25s ease;
+}
+
+.menu-link:hover {
+  transform: translateY(-3px);
+
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+.answer-btn:nth-child(3):hover {
+  background: #ffe066;
+  box-shadow: 0 0 20px #f1c40f;
+  color: #1f2937;
+}
+
+.answer-btn:nth-child(4):hover {
+  background: #58d68d;
+  box-shadow: 0 0 20px #2ecc71;
+}
+.answer-btn:nth-child(5):hover {
+  background: #d658bb;
+  box-shadow: 0 0 20px #b22ecc;
+}
+
+.answer-btn:hover {
+  transform: scale(1.05);
+  transition: 0.2s;
+  opacity: 0.9;
+}
+
+.toast {
+  position: fixed;
+  top: 30px;
+  left: 18%;
+  transform: translate(-50%, -40px);
+  background: rgba(30, 41, 59, 0.97);
+  color: white;
+  padding: 25px 30px;
+  border-radius: 14px;
+  font-size: 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+  z-index: 9999;
+  width: 90%;
+  max-width: 420px;
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+/* 🔥 MASUK */
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* 🔥 KELUAR */
+.toast.hide {
+  opacity: 0;
+  transform: translate(-50%, -40px);
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-box {
+  background: #0f172a;
+  padding: 25px 20px;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+
+.modal-actions button {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+#cancelBtn {
+  background: #334155;
+  color: white;
+}
+
+#okBtn {
+  background: #ef4444;
+  color: white;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.toast.hidden {
+  opacity: 0;
+  transform: translateX(-50%) translateY(20px);
+}
+
+#timer {
+  font-size: clamp(42px, 9vw, 58px);
+  font-weight: bold;
+  margin: 10px 0 20px;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.2);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* animasi masuk */
+.fade-in {
+  animation: fade 0.5s ease;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* video background */
+#bgVideo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+/* overlay biar gelap */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: -1;
+}
+
+@media (min-width: 768px) {
+  #answers {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .answer-btn {
+    padding: 32px 20px;
+    min-height: 100px;
+  }
+
+  input,
+  button {
+    width: auto;
+  }
+
+  #home {
+    margin-top: 80px;
+  }
+}
+
+@media (max-width: 480px) {
+  #home {
+    margin-top: 40px;
+  }
+
+  #quiz {
+    padding: 15px 10px;
+  }
+
+  button {
+    padding: 13px 20px;
+    font-size: 16px;
+  }
+}
+
+/* Small fix for very small screens */
+@media (max-width: 360px) {
+  .answer-btn {
+    padding: 24px 12px;
+    font-size: 16.5px;
+  }
+}
+/* ===============================
+   ✨ AURORA + GLOW BACKGROUND
+================================= */
+
+body {
+  overflow-x: hidden;
+}
+
+/* aurora layer */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at 20% 30%,
+      rgba(0, 255, 255, 0.22),
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(255, 0, 180, 0.18),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 50% 80%,
+      rgba(0, 255, 150, 0.16),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 70% 60%,
+      rgba(255, 255, 255, 0.08),
+      transparent 20%
+    );
+
+  filter: blur(60px);
+  animation: auroraMove 18s ease-in-out infinite alternate;
+}
+
+/* overlay gelap */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* gerakan aurora */
+@keyframes auroraMove {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(5%, -3%) scale(1.15);
+  }
+
+  100% {
+    transform: translate(-5%, 5%) scale(1.2);
+  }
+}
+
+/* ===============================
+   ✨ BINTANG BERKELIP
+================================= */
+
+.stars {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle linear infinite;
+  opacity: 0.2;
+}
+
+@keyframes twinkle {
+  0% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(2);
+  }
+
+  100% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+}
+
+/* ===============================
+   ⚡ LIGHTNING / KILAT
+================================= */
+
+.flash {
+  position: fixed;
+  inset: 0;
+  background: white;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 999;
+  animation: lightning 10s infinite;
+}
+
+@keyframes lightning {
+  0%,
+  94%,
+  100% {
+    opacity: 0;
+  }
+
+  95% {
+    opacity: 0.18;
+  }
+
+  96% {
+    opacity: 0.02;
+  }
+
+  97% {
+    opacity: 0.25;
+  }
+
+  98% {
+    opacity: 0;
+  }
+}
+
+/* ===============================
+   💫 PARTIKEL NEON
+================================= */
+
+.particle {
+  position: fixed;
+  bottom: -20px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.7;
+
+  background: cyan;
+  box-shadow:
+    0 0 10px cyan,
+    0 0 20px cyan;
+
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-110vh) translateX(80px);
+    opacity: 0;
+  }
+}
+
+/* ===============================
+   🖱️ GLOW IKUT MOUSE
+================================= */
+
+#mouseGlow {
+  position: fixed;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+
+  background: radial-gradient(circle, rgba(0, 255, 255, 0.28), transparent 70%);
+
+  transform: translate(-50%, -50%);
+  mix-blend-mode: screen;
+  filter: blur(25px);
+}
+
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  background: radial-gradient(
+    circle at center,
+    #0b1026 0%,
+    #050816 45%,
+    #000000 100%
+  );
+
+  z-index: -10;
+}

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Planets 3D Rotation</title>
+    <style>
+      body {
+        margin: 0;
+        background: #000;
+        overflow: hidden;
+      }
+      canvas {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="bg-canvas"></canvas>
+
+    <script>
+      const canvas = document.getElementById("bg-canvas");
+      const ctx = canvas.getContext("2d");
+
+      // Set ukuran canvas
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+
+      const planets = [
+        {
+          name: "Mercury",
+          x: 180,
+          y: 280,
+          radius: 22,
+          speed: 0.052,
+          angle: 0,
+          color1: "#d4b87a",
+          color2: "#8b6b3d",
+          glow: "#ffd070",
+        },
+        {
+          name: "Venus",
+          x: 340,
+          y: 260,
+          radius: 30,
+          speed: 0.028,
+          angle: 0,
+          color1: "#e6c35c",
+          color2: "#c97e1e",
+          glow: "#ffdd88",
+        },
+        {
+          name: "Earth",
+          x: 520,
+          y: 310,
+          radius: 32,
+          speed: 0.038,
+          angle: 0,
+          color1: "#4a9eff",
+          color2: "#1e5a9e",
+          glow: "#6eb8ff",
+        },
+        {
+          name: "Mars",
+          x: 700,
+          y: 275,
+          radius: 26,
+          speed: 0.045,
+          angle: 0,
+          color1: "#e85d33",
+          color2: "#a53b22",
+          glow: "#ff8866",
+        },
+        {
+          name: "Jupiter",
+          x: 920,
+          y: 340,
+          radius: 58,
+          speed: 0.018,
+          angle: 0,
+          color1: "#c9a16f",
+          color2: "#8b5e3c",
+          glow: "#e8c090",
+        },
+        {
+          name: "Saturn",
+          x: 1180,
+          y: 290,
+          radius: 50,
+          speed: 0.022,
+          angle: 0,
+          color1: "#e8d4a8",
+          color2: "#b8956a",
+          glow: "#f0e0c0",
+          ring: true,
+        },
+        {
+          name: "Uranus",
+          x: 1420,
+          y: 320,
+          radius: 40,
+          speed: 0.032,
+          angle: 0,
+          color1: "#a8e0e8",
+          color2: "#5e9ab0",
+          glow: "#b0f0ff",
+        },
+        {
+          name: "Neptune",
+          x: 1620,
+          y: 285,
+          radius: 38,
+          speed: 0.035,
+          angle: 0,
+          color1: "#4169e1",
+          color2: "#1e3a9e",
+          glow: "#6090ff",
+        },
+      ];
+
+      function drawPlanets() {
+        planets.forEach((p) => {
+          p.angle += p.speed;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+
+          // Bayangan luar planet
+          ctx.fillStyle = "rgba(0,0,0,0.4)";
+          ctx.beginPath();
+          ctx.ellipse(
+            12,
+            18,
+            p.radius * 1.1,
+            p.radius * 0.6,
+            0,
+            0,
+            Math.PI * 2,
+          );
+          ctx.fill();
+
+          // Glow
+          ctx.shadowBlur = 40;
+          ctx.shadowColor = p.glow;
+
+          const rotasi3D = Math.sin(p.angle) * 0.6; // efek squash & stretch
+          const scaleX = 1 - Math.abs(rotasi3D) * 0.25;
+
+          ctx.save();
+          ctx.scale(scaleX, 1);
+
+          // Body Planet
+          const grad = ctx.createRadialGradient(
+            -p.radius * 0.35,
+            -p.radius * 0.35,
+            8,
+            0,
+            0,
+            p.radius * 1.05,
+          );
+          grad.addColorStop(0, p.color1);
+          grad.addColorStop(0.5, p.color1);
+          grad.addColorStop(1, p.color2);
+
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(0, 0, p.radius, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Tekstur berputar
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(0, 0, p.radius, 0, Math.PI * 2);
+          ctx.clip();
+          ctx.rotate(p.angle * 1.2);
+
+          ctx.strokeStyle = "rgba(255,255,255,0.13)";
+          ctx.lineWidth = 7;
+          for (let i = -p.radius * 1.2; i < p.radius * 1.2; i += 11) {
+            ctx.beginPath();
+            ctx.moveTo(-p.radius * 1.8, i);
+            ctx.quadraticCurveTo(0, i + 9, p.radius * 1.8, i - 4);
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          // Highlight
+          const highlight = ctx.createRadialGradient(
+            -p.radius * 0.38,
+            -p.radius * 0.38,
+            5,
+            -p.radius * 0.2,
+            -p.radius * 0.2,
+            p.radius * 1.1,
+          );
+          highlight.addColorStop(0, "rgba(255,255,255,0.5)");
+          highlight.addColorStop(1, "rgba(255,255,255,0)");
+
+          ctx.fillStyle = highlight;
+          ctx.beginPath();
+          ctx.arc(0, 0, p.radius, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Dark side (terminator)
+          const shadowGrad = ctx.createLinearGradient(
+            -p.radius + rotasi3D * p.radius * 0.9,
+            0,
+            p.radius + rotasi3D * p.radius * 0.9,
+            0,
+          );
+          shadowGrad.addColorStop(0, "rgba(0,0,0,0.05)");
+          shadowGrad.addColorStop(0.5, "rgba(0,0,0,0.35)");
+          shadowGrad.addColorStop(1, "rgba(0,0,0,0.65)");
+
+          ctx.fillStyle = shadowGrad;
+          ctx.beginPath();
+          ctx.arc(0, 0, p.radius, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.restore(); // restore scale
+
+          // === RING SATURN ===
+          if (p.ring) {
+            ctx.shadowBlur = 25;
+            ctx.shadowColor = "#ddd";
+
+            ctx.save();
+            ctx.scale(scaleX * 0.95, 1); // ikut efek 3D
+
+            // Ring utama
+            ctx.strokeStyle = "rgba(240, 220, 180, 0.75)";
+            ctx.lineWidth = 8;
+            ctx.beginPath();
+            ctx.ellipse(
+              0,
+              4,
+              p.radius + 32,
+              p.radius * 0.32,
+              0.4,
+              0,
+              Math.PI * 2,
+            );
+            ctx.stroke();
+
+            // Ring dalam tipis
+            ctx.strokeStyle = "rgba(255,255,255,0.25)";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.ellipse(
+              0,
+              3,
+              p.radius + 42,
+              p.radius * 0.28,
+              0.4,
+              0,
+              Math.PI * 2,
+            );
+            ctx.stroke();
+
+            ctx.restore();
+          }
+
+          ctx.restore(); // restore translate
+        });
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        drawPlanets();
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    </script>
+  </body>
+</html>

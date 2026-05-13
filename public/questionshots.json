@@ -1,0 +1,272 @@
+[
+  {
+    "question": "Mengapa Venus menjadi planet terpanas meskipun bukan yang terdekat dari Matahari?",
+    "answers": [
+      "Memiliki banyak satelit",
+      "Atmosfer tebal menyebabkan efek rumah kaca",
+      "Berukuran paling besar",
+      "Tidak mengalami rotasi"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Jika rotasi Bumi berhenti, dampak yang paling mungkin terjadi adalah?",
+    "answers": [
+      "Tidak ada pergantian musim",
+      "Tidak terjadi siang dan malam",
+      "Bulan menghilang",
+      "Matahari padam"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Planet luar disebut juga Jovian karena?",
+    "answers": [
+      "Memiliki ukuran besar seperti Jupiter",
+      "Berwarna merah",
+      "Tidak memiliki satelit",
+      "Dekat dengan Matahari"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "Asteroid banyak ditemukan di antara orbit planet?",
+    "answers": [
+      "Venus dan Bumi",
+      "Mars dan Jupiter",
+      "Saturnus dan Uranus",
+      "Merkurius dan Venus"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Fenomena gerhana bulan total terjadi ketika?",
+    "answers": [
+      "Bulan berada di antara Matahari dan Bumi",
+      "Bumi berada di antara Matahari dan Bulan",
+      "Matahari berada di antara Bumi dan Bulan",
+      "Planet lain menghalangi cahaya Bulan"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Makhluk hidup dikelompokkan berdasarkan persamaan ciri agar?",
+    "answers": [
+      "Lebih sulit dipelajari",
+      "Mempermudah identifikasi dan pembelajaran",
+      "Semua makhluk hidup menjadi sama",
+      "Mengurangi jumlah spesies"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Padi, jagung, dan rumput dikelompokkan bersama karena memiliki persamaan?",
+    "answers": [
+      "Cara berkembang biak",
+      "Habitat hidup",
+      "Ciri morfologi tertentu",
+      "Ukuran tubuh"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "Organisme yang tidak memiliki membran inti termasuk kelompok?",
+    "answers": ["Eukariotik", "Prokariotik", "Multiseluler", "Autotrof"],
+    "correct": 1
+  },
+  {
+    "question": "Alasan jamur tidak dimasukkan ke kingdom tumbuhan adalah?",
+    "answers": [
+      "Tidak memiliki akar",
+      "Tidak dapat bergerak",
+      "Tidak memiliki klorofil",
+      "Berukuran kecil"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "Lumba-lumba dikelompokkan sebagai mamalia karena?",
+    "answers": [
+      "Hidup di air",
+      "Bernapas dengan insang",
+      "Melahirkan dan menyusui anak",
+      "Memiliki sisik"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "Dalam rantai makanan, jumlah produsen biasanya lebih banyak karena?",
+    "answers": [
+      "Produsen membutuhkan energi paling besar",
+      "Produsen menjadi sumber energi bagi tingkat trofik lain",
+      "Produsen tidak dimakan organisme lain",
+      "Produsen hidup lebih lama"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Jika populasi ular menurun drastis, kemungkinan yang terjadi adalah?",
+    "answers": [
+      "Populasi tikus meningkat",
+      "Populasi padi meningkat tajam",
+      "Populasi elang menurun",
+      "Semua organisme stabil"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "Komponen abiotik yang paling memengaruhi fotosintesis adalah?",
+    "answers": ["Cahaya matahari", "Batu", "Angin", "Pasir"],
+    "correct": 0
+  },
+  {
+    "question": "Hubungan antara anggrek dan pohon besar termasuk simbiosis?",
+    "answers": ["Mutualisme", "Komensalisme", "Parasitisme", "Predasi"],
+    "correct": 1
+  },
+  {
+    "question": "Pencemaran air dapat menyebabkan kematian ikan karena?",
+    "answers": [
+      "Meningkatkan kadar oksigen",
+      "Mengurangi kadar oksigen terlarut",
+      "Menambah cahaya matahari",
+      "Meningkatkan fotosintesis"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Ciri utama planet terrestrial adalah?",
+    "answers": [
+      "Berukuran sangat besar",
+      "Tersusun atas gas",
+      "Permukaan padat berbatu",
+      "Memiliki cincin"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "Mengapa Pluto tidak lagi digolongkan sebagai planet utama?",
+    "answers": [
+      "Tidak memiliki atmosfer",
+      "Tidak mampu membersihkan orbitnya",
+      "Tidak mengelilingi Matahari",
+      "Ukurannya lebih besar dari Jupiter"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Urutan tingkat organisasi kehidupan dari kecil ke besar adalah?",
+    "answers": [
+      "Individu-populasi-komunitas-ekosistem",
+      "Populasi-individu-komunitas-ekosistem",
+      "Komunitas-ekosistem-individu-populasi",
+      "Ekosistem-komunitas-populasi-individu"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "Bakteri pengurai sangat penting dalam ekosistem karena?",
+    "answers": [
+      "Menghasilkan cahaya",
+      "Menguraikan sisa makhluk hidup menjadi zat hara",
+      "Memakan produsen",
+      "Menghasilkan karbon dioksida saja"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Hewan yang memiliki suhu tubuh tetap termasuk kelompok?",
+    "answers": [
+      "Pisces dan amfibi",
+      "Reptil dan ikan",
+      "Aves dan mamalia",
+      "Serangga dan reptil"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "Lapisan ozon yang rusak dapat mengakibatkan?",
+    "answers": [
+      "Berkurangnya hujan",
+      "Meningkatnya radiasi ultraviolet ke Bumi",
+      "Menurunnya gravitasi Bumi",
+      "Berkurangnya jumlah planet"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Perbedaan utama komet dan meteor adalah?",
+    "answers": [
+      "Komet memiliki ekor saat mendekati Matahari",
+      "Meteor mengorbit Matahari",
+      "Meteor memiliki satelit",
+      "Komet berasal dari Bumi"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "Tumbuhan paku berkembang biak menggunakan?",
+    "answers": ["Biji", "Umbi", "Spora", "Stek"],
+    "correct": 2
+  },
+  {
+    "question": "Makhluk hidup autotrof memperoleh makanan dengan cara?",
+    "answers": [
+      "Memakan organisme lain",
+      "Membuat makanan sendiri",
+      "Menguraikan sisa makhluk hidup",
+      "Menyerap makanan dari inang"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Pada ekosistem sawah, organisme yang berperan sebagai konsumen tingkat I adalah?",
+    "answers": ["Padi", "Katak", "Belalang", "Elang"],
+    "correct": 2
+  },
+  {
+    "question": "Semakin jauh planet dari Matahari umumnya memiliki?",
+    "answers": [
+      "Suhu lebih rendah",
+      "Rotasi lebih cepat",
+      "Ukuran lebih kecil",
+      "Warna merah"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "Ciri khas reptil yang membedakannya dari amfibi adalah?",
+    "answers": [
+      "Kulit bersisik dan kering",
+      "Bernapas dengan insang",
+      "Hidup di dua alam",
+      "Mengalami metamorfosis"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "Fotosintesis penting bagi kehidupan karena menghasilkan?",
+    "answers": [
+      "Nitrogen",
+      "Karbon monoksida",
+      "Oksigen dan makanan",
+      "Asam sulfat"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "Jika seluruh produsen dalam ekosistem musnah, maka yang pertama kali terdampak adalah?",
+    "answers": [
+      "Konsumen tingkat I",
+      "Pengurai",
+      "Konsumen puncak",
+      "Atmosfer"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "Planet yang memiliki kemiringan sumbu rotasi paling ekstrem sehingga tampak berputar menyamping adalah?",
+    "answers": ["Mars", "Uranus", "Venus", "Merkurius"],
+    "correct": 1
+  }
+]
